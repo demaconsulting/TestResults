@@ -1,8 +1,9 @@
 # OTS Verification
 
 This document describes the overall verification strategy for the OTS software tools used in the
-TestResults repository. Detailed verification evidence for each OTS item is in the corresponding
-`docs/verification/ots/` file.
+TestResults repository. The library has no runtime OTS items; every OTS item is an OTS tool that never
+ships, verified by the evidence it produces in CI. Detailed verification evidence for each OTS tool is in
+the corresponding `docs/verification/ots/tools/` file.
 
 ## Verification Strategy
 
@@ -18,9 +19,12 @@ used:
   and page-count requirements. This applies to Pandoc and WeasyPrint.
 - **Artifact content validation**: FileAssert asserts that the NuGet package archive contains
   the expected documentation files. This applies to ApiMark.
-- **Self-validation**: the tool is invoked with `--version` or `--help` flags to confirm it is
-  installed and operational. This applies to FileAssert itself and forms part of the evidence for
-  ReviewMark.
+- **Self-validation**: the tool runs its built-in test suite (`--validate --results`) or is invoked
+  with `--version` or `--help` flags to confirm it is installed and operational. This applies to
+  CanvasNet, DocDown, FileAssert, LintMark, SysML2Tools, TextLint, and YamlLint, and forms part of the
+  evidence for ReviewMark.
+- **Analysis submission**: FileAssert checks after the SonarScanner `end` step that the scanner
+  recorded the analysis task it submitted to SonarCloud. This applies to SonarScanner.
 - **Library test exercise**: the OTS test framework (xUnit) is verified through the passing
   library tests it executes; if xUnit were non-functional, those tests could not pass.
 
@@ -66,16 +70,23 @@ introduce regressions:
 | OTS Item | Verification Category | Evidence Source |
 | --- | --- | --- |
 | BuildMark | CI pipeline execution | Pipeline run success |
+| CanvasNet | Self-validation | `canvasnet --validate` results |
+| DocDown | Self-validation | `docdown --validate` results |
 | FileAssert | Self-validation | `FileAssert_VersionDisplay`, `FileAssert_HelpDisplay` |
+| LintMark | Self-validation | `lintmark --validate` results |
 | Pandoc | Document output validation | FileAssert HTML assertions |
 | ReqStream | CI pipeline execution | Pipeline run success with `--enforce` |
 | ReviewMark | CI pipeline execution + self-validation | Pipeline run; ReviewMark assertions |
 | SarifMark | CI pipeline execution | Pipeline run success |
 | SonarMark | CI pipeline execution | Pipeline run success |
+| SonarScanner | Analysis submission | FileAssert `report-task.txt` assertion |
+| SysML2Tools | Self-validation + output validation | `sysml2tools --validate`; FileAssert SVG assertions |
+| TextLint | Self-validation | `textlint --validate` results |
 | VersionMark | CI pipeline execution | Pipeline run success |
 | WeasyPrint | Document output validation | FileAssert PDF assertions |
 | xUnit | Library test exercise | Passing library tests |
 | ApiMark | Artifact content validation | FileAssert NuGet package assertions |
+| YamlLint | Self-validation | `yamllint --validate` results |
 
 See the individual verification files under *OTS Software Item Verification* for per-item
 acceptance criteria and test scenario details.

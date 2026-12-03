@@ -3,7 +3,8 @@
 #
 # These requirements represent repository-level and process outcomes (build
 # integrity, static analysis, peer review, documentation generation, test
-# infrastructure, requirements traceability, and API documentation) that are
+# infrastructure, requirements traceability, API documentation, linting, and
+# document reading) that are
 # not part of the TestResults Library's externally observable behavior, but
 # are required for the repository to be considered releasable. They exist so
 # the OTS (off-the-shelf) tooling requirements have a root to trace to,
@@ -46,6 +47,7 @@ sections:
           - TestResults-OTS-SarifMark
           - TestResults-OTS-SarifMark-Enforcement
           - TestResults-OTS-SonarMark
+          - TestResults-OTS-SonarScanner-Analysis
         tests:
           - SarifMark_SarifReading
           - SarifMark_Enforcement
@@ -97,6 +99,9 @@ sections:
           - TestResults-OTS-FileAssert-Operational
           - TestResults-OTS-FileAssert-Validates
           - TestResults-OTS-ApiMark
+          - TestResults-OTS-CanvasNet-PandocFilter
+          - TestResults-OTS-CanvasNet-Render
+          - TestResults-OTS-SysML2Tools-Render
         tests:
           - Pandoc_BuildNotesHtml
           - Pandoc_DesignHtml
@@ -140,3 +145,32 @@ sections:
           - ReqStream_ReportExport
           - ReqStream_TagsFiltering
           - ReqStream_EnforcementMode
+
+      - id: TestResults-Quality-Linting
+        title: The repository shall lint its YAML, Markdown, spelling, and architecture model on every CI run.
+        tags:
+          - quality
+        justification: |
+          Lint outcomes (well-formed YAML, consistent Markdown, correct spelling, and a resolvable
+          architecture model) keep the configuration and the compliance documents trustworthy for
+          maintainers and reviewers, not for library callers. This requirement roots the OTS
+          requirements of the lint and auto-fix tools so they are not orphaned.
+        children:
+          - TestResults-OTS-YamlLint-Lint
+          - TestResults-OTS-YamlLint-Fix
+          - TestResults-OTS-LintMark-Lint
+          - TestResults-OTS-LintMark-Fix
+          - TestResults-OTS-TextLint-SpellCheck
+          - TestResults-OTS-SysML2Tools-Lint
+
+      - id: TestResults-Quality-DocumentReading
+        title: The repository shall provide agents with Markdown extraction of PDF and Office documents.
+        tags:
+          - quality
+        justification: |
+          Agents working in the repository read data sheets, specifications, and reports through a
+          pinned extraction tool instead of installing ad-hoc document libraries. This is a process
+          outcome for maintainers, not library behavior, and roots that tool's OTS requirement so it
+          is not orphaned.
+        children:
+          - TestResults-OTS-DocDown-Extract

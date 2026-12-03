@@ -1,0 +1,23 @@
+---
+# DocDown OTS requirements
+#
+# Requirements for the DocDown document extraction tool used by agents through the docdown skill.
+
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: DocDown Requirements
+        requirements:
+          - id: TestResults-OTS-DocDown-Extract
+            title: DocDown shall extract the content of PDF and Office documents to Markdown.
+            justification: |
+              DemaConsulting.DocDown.Tool is pinned in the tool manifest so agents read PDF, Word,
+              Excel, and PowerPoint inputs (data sheets, specifications, reports) through the
+              docdown skill instead of installing Python or other document libraries. The extracted
+              Markdown must reflect the source document faithfully.
+            tags: [ots]
+            tests:
+              - pdf.parseRoundTrip
+              - word.openxml.parseRoundTrip
+              - excel.openxml.parseRoundTrip
+              - powerpoint.openxml.parseRoundTrip

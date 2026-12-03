@@ -17,4 +17,9 @@ package TestResultsDesignViews {
     view IOView {
         expose IOSubsystem;
     }
+
+    view ToolchainView : InterconnectionView {
+        expose OtsTools::Toolchain;
+        filter not (@SysML::Documentation);
+    }
 }
