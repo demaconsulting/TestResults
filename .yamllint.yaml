@@ -15,21 +15,21 @@ extends: default
 
 # Exclude common build artifacts, dependencies, and vendored third-party code
 ignore: |
-  .git/
-  node_modules/
-  .venv/
-  thirdparty/
-  third-party/
-  3rd-party/
-  generated/
-  .agent-logs/
+  **/.git/**
+  **/node_modules/**
+  **/.venv/**
+  **/thirdparty/**
+  **/third-party/**
+  **/3rd-party/**
+  **/generated/**
+  **/.agent-logs/**
 
 rules:
   # Allow 'on:' in GitHub Actions workflows (not a boolean value)
   truthy:
     allowed-values: ['true', 'false', 'on', 'off']
 
-  # No YAML line-length limit in DEMA repositories (yamlfix uses line_length = 10000 for the same reason)
+  # No YAML line-length limit in DEMA repositories
   line-length: disable
 
   # Ensure proper indentation

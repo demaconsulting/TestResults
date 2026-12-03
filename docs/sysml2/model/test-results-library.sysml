@@ -1,5 +1,9 @@
 package TestResultsLibrary {
     private import SoftwareItemMetadata::*;
+    public import TestResultsLibrary_IOSubsystem::*;
+    public import TestResultsLibrary_TestOutcome::*;
+    public import TestResultsLibrary_TestResult::*;
+    public import TestResultsLibrary_TestResults::*;
 
     doc
     /*

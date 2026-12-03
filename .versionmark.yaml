@@ -78,6 +78,11 @@ tools:
     command: dotnet tool list
     regex: '(?i)demaconsulting\.lintmark\s+(?<version>\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)'
 
+  # YamlLint (DemaConsulting.YamlLint.Tool from dotnet tool list)
+  yamllint:
+    command: dotnet tool list
+    regex: '(?i)demaconsulting\.yamllint\.tool\s+(?<version>\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)'
+
   # sysml2tools (DemaConsulting.Sysml2Tools.Tool from dotnet tool list)
   sysml2tools:
     command: dotnet tool list
@@ -87,3 +92,8 @@ tools:
   canvasnet:
     command: dotnet tool list
     regex: '(?i)demaconsulting\.canvasnet\.tool\s+(?<version>\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)'
+
+  # DocDown (DemaConsulting.DocDown.Tool from dotnet tool list)
+  docdown:
+    command: dotnet tool list
+    regex: '(?i)demaconsulting\.docdown\.tool\s+(?<version>\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)'

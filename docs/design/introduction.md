@@ -24,11 +24,12 @@ Local items covered by this document:
 Out of scope are the test projects themselves, build and CI pipeline behavior, and the
 internal design of external framework libraries.
 
-OTS software items used in this repository:
+OTS software items used in this repository are all OTS tools (none ships with the library):
 
-- **BuildMark**, **FileAssert**, **Pandoc**, **ReqStream**, **ReviewMark**, **SarifMark**,
-  **SonarMark**, **VersionMark**, **WeasyPrint**, **xUnit**, and **ApiMark**:
-  integration and usage design for each is in `docs/design/ots.md` and `docs/design/ots/`.
+- **ApiMark**, **BuildMark**, **CanvasNet**, **DocDown**, **FileAssert**, **LintMark**, **Pandoc**,
+  **ReqStream**, **ReviewMark**, **SarifMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
+  **TextLint**, **VersionMark**, **WeasyPrint**, **xUnit**, and **YamlLint**: integration and usage
+  design for each is in `docs/design/ots.md` and `docs/design/ots/tools/`.
 
 ## Software Structure
 
@@ -45,23 +46,10 @@ model and XML result formats through four units: Serializer, SerializerHelpers,
 TrxSerializer, and JUnitSerializer. Three further units — TestOutcome, TestResult, and
 TestResults — sit directly under the system and define the shared in-memory model.
 
-**OTS Dependencies:**
-
-- BuildMark (OTS)
-- FileAssert (OTS)
-- Pandoc (OTS)
-- ReqStream (OTS)
-- ReviewMark (OTS)
-- SarifMark (OTS)
-- SonarMark (OTS)
-- VersionMark (OTS)
-- WeasyPrint (OTS)
-- xUnit (OTS)
-- ApiMark (OTS)
-
-These OTS items are build-pipeline and documentation tooling, not runtime dependencies of the
-shipped library, so they are not modeled as SysML2 system parts; each is fully documented in
-`docs/design/ots.md` and `docs/design/ots/`.
+**OTS Dependencies:** the library has no runtime OTS items. The OTS tools that build, test, and
+document it never ship, so they are not parts of the system: they are the parts of the
+`Toolchain` in `docs/sysml2/model/tools.sysml` (see *OTS Software Integration Design*), and each
+is documented in `docs/design/ots.md` and `docs/design/ots/tools/`.
 
 ## Folder Layout
 
@@ -112,7 +100,7 @@ docs/reqstream/
 docs/design/
 ├── test-results-library.md        - System design for TestResultsLibrary.
 ├── ots.md                         - OTS integration design overview.
-├── ots/                           - Per-OTS-item integration design files.
+├── ots/tools/                     - Per-OTS-tool integration design files.
 └── test-results-library/
     ├── io.md                      - Subsystem design for IO.
     ├── test-outcome.md            - Unit design for TestOutcome.
@@ -126,7 +114,7 @@ docs/design/
 
 docs/verification/
 ├── ots.md                         - OTS verification overview.
-├── ots/                           - Per-OTS-item verification files.
+├── ots/tools/                     - Per-OTS-tool verification files.
 └── test-results-library[...]      - Verification documents parallel to the design tree.
 
 src/DemaConsulting.TestResults/

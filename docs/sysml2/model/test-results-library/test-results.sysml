@@ -1,4 +1,4 @@
-package TestResultsLibrary {
+package TestResultsLibrary_TestResults {
     private import SoftwareItemMetadata::*;
 
     part def TestResults {

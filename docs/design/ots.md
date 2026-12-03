@@ -3,7 +3,20 @@
 This repository uses Off-The-Shelf (OTS) software tools as integral parts of the CI pipeline and
 documentation build process. Each tool satisfies a specific requirement and is integrated as a
 `dotnet` tool or NuGet package. The OTS items are listed below with their integration roles;
-detailed integration design for each is in the corresponding `docs/design/ots/` file.
+detailed integration design for each is in the corresponding `docs/design/ots/tools/` file.
+
+## OTS Categories
+
+OTS items fall into two categories:
+
+- **Runtime OTS items** are linked into the library and ship with it. The library has none: its
+  package references (analyzers, SourceLink, SBOM generation, Polyfill, and ApiMark) are all
+  private build-time assets that do not flow to consumers.
+- **OTS tools** build, test, document, and check the library but never ship. They are the parts of
+  the `Toolchain` in `docs/sysml2/model/tools.sysml`, and their design documents are in
+  `ots/tools/`:
+
+![OTS Tools](ToolchainView.svg)
 
 ## Selection Criteria
 
@@ -34,9 +47,10 @@ merged without a design review.
 
 ## General Integration Approach
 
-Most tool-type OTS items (BuildMark, FileAssert, Pandoc, ReqStream, ReviewMark, SarifMark,
-SonarMark, VersionMark, and WeasyPrint) are installed as `dotnet` tools and invoked from the CI
-pipeline. xUnit is integrated as a NuGet package dependency of the test project. ApiMark is
+Most OTS tools (BuildMark, CanvasNet, DocDown, FileAssert, LintMark, Pandoc, ReqStream, ReviewMark,
+SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark, WeasyPrint, and YamlLint) are
+installed as `dotnet` tools and invoked from the CI pipeline or the `lint.ps1` and `fix.ps1`
+scripts. xUnit is integrated as a NuGet package dependency of the test project. ApiMark is
 integrated as an MSBuild NuGet package dependency of the library project.
 
 The pipeline execution model treats a successful CI run as primary integration evidence for most
@@ -54,8 +68,11 @@ unit testing of the OTS source, because their source is external and not under l
   items (Pandoc and WeasyPrint) by confirming correct content, structure, and minimum size requirements.
 - **Artifact content validation**: FileAssert assertions on the NuGet package archive qualify ApiMark by confirming
   expected documentation files are present.
-- **Self-validation**: FileAssert is qualified by invoking it with `--version` and `--help` flags to confirm
-  installation and operational status.
+- **Self-validation**: FileAssert, CanvasNet, DocDown, LintMark, SysML2Tools, TextLint, and YamlLint are
+  qualified by their built-in self-validation (`--validate --results`), whose TRX results are recorded in CI.
+- **Analysis submission**: SonarScanner has no self-validation; FileAssert checks after its `end` step that it
+  recorded the analysis task it submitted to SonarCloud.
+- **Diagram rendering**: FileAssert asserts that SysML2Tools rendered every declared design view to SVG.
 - **Library test exercise**: xUnit is qualified indirectly; if the framework were non-functional, no library tests could
   pass and the CI gate would fail.
 
@@ -67,18 +84,22 @@ ReqStream. A successful CI pipeline run with `--enforce` confirms that all refer
 | OTS Item | Role | Integration |
 | --- | --- | --- |
 | BuildMark | Build documentation | Dotnet tool — generates build-notes from GitHub Actions metadata |
+| CanvasNet | Diagram rendering | Dotnet tool — Pandoc filter for document diagrams; draws the hero image |
+| DocDown | Document reading | Dotnet tool — extracts PDF and Office documents to Markdown for agents |
 | FileAssert | Document validation | Dotnet tool — validates HTML, PDF, and zip outputs against acceptance criteria |
+| LintMark | Markdown linting | Dotnet tool — lints and auto-fixes Markdown files |
 | Pandoc | HTML generation | Dotnet tool wrapper — converts Markdown to HTML for each document collection |
 | ReqStream | Requirements traceability | Dotnet tool — links requirements to test evidence and enforces coverage |
 | ReviewMark | File review tracking | Dotnet tool — generates review plans and reports from `.reviewmark.yaml` |
 | SarifMark | Code quality reporting | Dotnet tool — converts CodeQL SARIF output to a markdown report |
 | SonarMark | Quality gate reporting | Dotnet tool — retrieves SonarCloud metrics and renders markdown reports |
+| SonarScanner | Static analysis | Dotnet tool — submits the analysis and coverage of the build to SonarCloud |
+| SysML2Tools | Architecture model | Dotnet tool — lints the SysML2 model and renders the design views |
+| TextLint | Spell checking | Dotnet tool — spell-checks documentation, configuration, and source files |
 | VersionMark | Version capture | Dotnet tool — captures and publishes tool-version information |
 | WeasyPrint | PDF generation | Dotnet tool wrapper — converts HTML documents to PDF |
 | xUnit | Test framework | NuGet packages — discovers and runs tests; produces TRX result files |
 | ApiMark | API documentation | NuGet package (`ApiMark.MSBuild`) — generates Markdown API docs during build |
+| YamlLint | YAML linting | Dotnet tool — lints and auto-fixes YAML files |
 
-See *BuildMark Integration Design*, *FileAssert Integration Design*, *Pandoc Integration Design*,
-*ReqStream Integration Design*, *ReviewMark Integration Design*, *SarifMark Integration Design*,
-*SonarMark Integration Design*, *VersionMark Integration Design*, *WeasyPrint Integration Design*,
-*xUnit Integration Design*, and *ApiMark Integration Design* for detailed per-item design.
+See the per-tool sections that follow for detailed per-item design.
