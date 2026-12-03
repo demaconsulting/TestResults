@@ -1,4 +1,4 @@
-package TestResultsLibrary {
+package TestResultsLibrary_SerializerHelpers {
     private import SoftwareItemMetadata::*;
 
     part def SerializerHelpers {

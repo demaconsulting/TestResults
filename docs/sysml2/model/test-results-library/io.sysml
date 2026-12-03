@@ -1,5 +1,9 @@
-package TestResultsLibrary {
+package TestResultsLibrary_IOSubsystem {
     private import SoftwareItemMetadata::*;
+    public import TestResultsLibrary_Serializer::*;
+    public import TestResultsLibrary_SerializerHelpers::*;
+    public import TestResultsLibrary_TrxSerializer::*;
+    public import TestResultsLibrary_JUnitSerializer::*;
 
     part def IOSubsystem {
         doc /* Translates between the in-memory model and XML result formats. */

@@ -206,14 +206,3 @@ behavior belongs in the scripts' `[PROJECT-SPECIFIC]` blocks. See `project-scrip
 This repository follows the [Continuous Compliance](https://github.com/demaconsulting/ContinuousCompliance)
 approach. Tools: **ReqStream** (requirements traceability), **ReviewMark** (file review enforcement),
 **BuildMark** (tool versions), **VersionMark** (version tracking).
-
-# Repository-Specific Standards Exceptions
-
-## SysML2 package structure (legacy layout, migration pending)
-
-The SysML2 model under `docs/sysml2/` predates the one-package-per-file rule: the `TestResultsLibrary`
-package is reopened across 10 files (the system file, the eight unit and subsystem files, and
-`views/design-views.sysml`), and the views file uses `TestResultsLibrary` rather than `TestResultsDesignViews`.
-The Package Structure rules in `sysml2-modeling.md` and the qualified-name examples in the `sysml2tools-query`
-skill apply once the model is migrated in a dedicated pull request. Until then, agents use the existing package
-names and must not partially restructure the model.

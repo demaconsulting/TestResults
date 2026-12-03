@@ -282,9 +282,7 @@ if ($run.reviewmark) {
 if ($run.sysml2tools) {
     Write-Host "Linting: sysml2tools..."
     if (-not $skipDotnetTools -and (Test-Path docs/sysml2)) {
-        # [PROJECT-SPECIFIC] No --strict-unresolved: the SysML2 model uses the legacy reopened-package layout
-        # (see "Repository-Specific Standards Exceptions" in AGENTS.md), whose references cannot resolve strictly yet.
-        dotnet sysml2tools lint 'docs/sysml2/**/*.sysml'
+        dotnet sysml2tools lint --strict-unresolved 'docs/sysml2/**/*.sysml'
         if ($LASTEXITCODE -ne 0) { $lintError = $true }
     }
 } else {

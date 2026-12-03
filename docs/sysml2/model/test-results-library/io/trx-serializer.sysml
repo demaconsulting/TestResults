@@ -1,4 +1,4 @@
-package TestResultsLibrary {
+package TestResultsLibrary_TrxSerializer {
     private import SoftwareItemMetadata::*;
 
     part def TrxSerializer {
