@@ -289,6 +289,13 @@ reviews:
       - docs/design/ots/tools/apimark.md
       - docs/verification/ots/tools/apimark.md
 
+  - id: OTS-SbomMark
+    title: Review that SbomMark Provides Required Functionality
+    paths:
+      - docs/reqstream/ots/tools/sbommark.yaml
+      - docs/design/ots/tools/sbommark.md
+      - docs/verification/ots/tools/sbommark.md
+
   - id: OTS-CanvasNet
     title: Review that CanvasNet Provides Required Functionality
     paths:

@@ -29,6 +29,7 @@ input-files:
   - docs/design/ots/tools/docdown.md
   - docs/design/ots/tools/lintmark.md
   - docs/design/ots/tools/sonarscanner.md
+  - docs/design/ots/tools/sbommark.md
   - docs/design/ots/tools/sysml2tools.md
   - docs/design/ots/tools/textlint.md
   - docs/design/ots/tools/yamllint.md

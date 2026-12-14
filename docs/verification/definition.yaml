@@ -30,6 +30,7 @@ input-files:
   - docs/verification/ots/tools/docdown.md
   - docs/verification/ots/tools/lintmark.md
   - docs/verification/ots/tools/sonarscanner.md
+  - docs/verification/ots/tools/sbommark.md
   - docs/verification/ots/tools/sysml2tools.md
   - docs/verification/ots/tools/textlint.md
   - docs/verification/ots/tools/yamllint.md

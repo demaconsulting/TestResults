@@ -10,7 +10,7 @@ detailed integration design for each is in the corresponding `docs/design/ots/to
 OTS items fall into two categories:
 
 - **Runtime OTS items** are linked into the library and ship with it. The library has none: its
-  package references (analyzers, SourceLink, SBOM generation, Polyfill, and ApiMark) are all
+  package references (analyzers, SourceLink, SbomMark, Polyfill, and ApiMark) are all
   private build-time assets that do not flow to consumers.
 - **OTS tools** build, test, document, and check the library but never ship. They are the parts of
   the `Toolchain` in `docs/sysml2/model/tools.sysml`, and their design documents are in
@@ -48,10 +48,10 @@ merged without a design review.
 ## General Integration Approach
 
 Most OTS tools (BuildMark, CanvasNet, DocDown, FileAssert, LintMark, Pandoc, ReqStream, ReviewMark,
-SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark, WeasyPrint, and YamlLint) are
+SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark, WeasyPrint, and YamlLint) are
 installed as `dotnet` tools and invoked from the CI pipeline or the `lint.ps1` and `fix.ps1`
-scripts. xUnit is integrated as a NuGet package dependency of the test project. ApiMark is
-integrated as an MSBuild NuGet package dependency of the library project.
+scripts. xUnit is integrated as a NuGet package dependency of the test project. ApiMark and SbomMark are
+integrated as MSBuild NuGet package dependencies of the library project (SbomMark also runs as a `dotnet` tool).
 
 The pipeline execution model treats a successful CI run as primary integration evidence for most
 pipeline tools. Document-output tools (Pandoc, WeasyPrint, and ApiMark) additionally produce
@@ -67,8 +67,8 @@ unit testing of the OTS source, because their source is external and not under l
 - **Document output validation**: FileAssert assertions on generated HTML and PDF files qualify document-generation
   items (Pandoc and WeasyPrint) by confirming correct content, structure, and minimum size requirements.
 - **Artifact content validation**: FileAssert assertions on the NuGet package archive qualify ApiMark by confirming
-  expected documentation files are present.
-- **Self-validation**: FileAssert, CanvasNet, DocDown, LintMark, SysML2Tools, TextLint, and YamlLint are
+  expected documentation files are present, and SbomMark by confirming that both SBOMs are embedded.
+- **Self-validation**: FileAssert, CanvasNet, DocDown, LintMark, SbomMark, SysML2Tools, TextLint, and YamlLint are
   qualified by their built-in self-validation (`--validate --results`), whose TRX results are recorded in CI.
 - **Analysis submission**: SonarScanner has no self-validation; FileAssert checks after its `end` step that it
   recorded the analysis task it submitted to SonarCloud.
@@ -92,6 +92,7 @@ ReqStream. A successful CI pipeline run with `--enforce` confirms that all refer
 | ReqStream | Requirements traceability | Dotnet tool — links requirements to test evidence and enforces coverage |
 | ReviewMark | File review tracking | Dotnet tool — generates review plans and reports from `.reviewmark.yaml` |
 | SarifMark | Code quality reporting | Dotnet tool — converts CodeQL SARIF output to a markdown report |
+| SbomMark | Package SBOM | MSBuild NuGet package and dotnet tool — embeds, verifies, and checks the package SBOMs |
 | SonarMark | Quality gate reporting | Dotnet tool — retrieves SonarCloud metrics and renders markdown reports |
 | SonarScanner | Static analysis | Dotnet tool — submits the analysis and coverage of the build to SonarCloud |
 | SysML2Tools | Architecture model | Dotnet tool — lints the SysML2 model and renders the design views |

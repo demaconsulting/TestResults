@@ -18,10 +18,10 @@ used:
   exists, is structurally valid, contains the expected metadata and text, and meets minimum size
   and page-count requirements. This applies to Pandoc and WeasyPrint.
 - **Artifact content validation**: FileAssert asserts that the NuGet package archive contains
-  the expected documentation files. This applies to ApiMark.
+  the expected documentation files and both embedded SBOMs. This applies to ApiMark and SbomMark.
 - **Self-validation**: the tool runs its built-in test suite (`--validate --results`) or is invoked
   with `--version` or `--help` flags to confirm it is installed and operational. This applies to
-  CanvasNet, DocDown, FileAssert, LintMark, SysML2Tools, TextLint, and YamlLint, and forms part of the
+  CanvasNet, DocDown, FileAssert, LintMark, SbomMark, SysML2Tools, TextLint, and YamlLint, and forms part of the
   evidence for ReviewMark.
 - **Analysis submission**: FileAssert checks after the SonarScanner `end` step that the scanner
   recorded the analysis task it submitted to SonarCloud. This applies to SonarScanner.
@@ -43,7 +43,8 @@ The following evidence categories are used to demonstrate that each OTS item is 
   contains expected metadata strings, and meets minimum size and page-count thresholds. These assertions are recorded as
   named tests and linked to OTS requirements through ReqStream.
 - **Artifact content assertions**: FileAssert checks that the NuGet package archive produced by ApiMark contains the
-  expected Markdown documentation files.
+  expected Markdown documentation files, and that the package built with SbomMark contains both embedded SBOMs;
+  `sbommark verify` and `sbommark check` also run on every package CI builds.
 - **Self-validation invocations**: `fileassert --version` and `fileassert --help` are captured as named tests to confirm
   the tool is installed and operational. A `reviewmark --version` invocation provides equivalent evidence for
   ReviewMark.
@@ -78,6 +79,7 @@ introduce regressions:
 | ReqStream | CI pipeline execution | Pipeline run success with `--enforce` |
 | ReviewMark | CI pipeline execution + self-validation | Pipeline run; ReviewMark assertions |
 | SarifMark | CI pipeline execution | Pipeline run success |
+| SbomMark | Self-validation + artifact validation | `sbommark --validate`; `verify`, `check`; FileAssert SBOMs |
 | SonarMark | CI pipeline execution | Pipeline run success |
 | SonarScanner | Analysis submission | FileAssert `report-task.txt` assertion |
 | SysML2Tools | Self-validation + output validation | `sysml2tools --validate`; FileAssert SVG assertions |
