@@ -30,7 +30,7 @@ This document excludes the internal structure of the test project itself, build-
 implementation details, and generated compliance artifacts under any `generated/` folder.
 
 - **ApiMark**, **BuildMark**, **CanvasNet**, **DocDown**, **FileAssert**, **LintMark**, **Pandoc**,
-  **ReqStream**, **ReviewMark**, **SarifMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
+  **ReqStream**, **ReviewMark**, **SarifMark**, **SbomMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
   **TextLint**, **VersionMark**, **WeasyPrint**, **xUnit**, and **YamlLint**: OTS tools whose
   verification evidence is in `docs/verification/ots.md` and `docs/verification/ots/tools/`.
 

@@ -27,7 +27,7 @@ internal design of external framework libraries.
 OTS software items used in this repository are all OTS tools (none ships with the library):
 
 - **ApiMark**, **BuildMark**, **CanvasNet**, **DocDown**, **FileAssert**, **LintMark**, **Pandoc**,
-  **ReqStream**, **ReviewMark**, **SarifMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
+  **ReqStream**, **ReviewMark**, **SarifMark**, **SbomMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
   **TextLint**, **VersionMark**, **WeasyPrint**, **xUnit**, and **YamlLint**: integration and usage
   design for each is in `docs/design/ots.md` and `docs/design/ots/tools/`.
 
