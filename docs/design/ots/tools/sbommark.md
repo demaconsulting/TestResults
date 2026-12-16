@@ -23,8 +23,11 @@ third-party packages carry reviewed concluded licenses (`SbomMarkConclude`) in t
 The MSBuild extension is a build-time package reference of the library project
 (`PrivateAssets="all"`), so it never becomes a dependency of the library package. The library project
 sets no SBOM identity or supplier properties: the identity of the SBOM comes from the nuspec of the
-package, and its supplier defaults to the package authors. It sets only `SbomMarkConformance` to
-`ntia-2021`, so that `dotnet pack` evaluates the same conformance profile as the CI gate. The library is
+package, and its supplier defaults to the package authors. It sets `SbomMarkConformance` to
+`ntia-2021`, so that `dotnet pack` evaluates the same conformance profile as the CI gate, and
+`SbomMarkDecorationFile`, which names `sbom-decoration.yaml`. That file credits Simon Cropp as the supplier
+and manufacturer of the source-only Polyfill package, whose nuspec names only the package as its author, and
+records the upstream source repository and a description of the package. The library is
 multi-targeted, so the package ships one assembly per target framework, and every shipped file is
 recorded under the component that brought it. The project references no sibling projects, so it needs
 neither bundled assets nor a list of published projects.

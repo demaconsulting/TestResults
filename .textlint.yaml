@@ -45,6 +45,7 @@ enableGlobDot: true
 # Project-specific technical terms and tool names
 words:
   - consoleloggerparameters
+  - Cropp
   - cyclonedx
   - Dema
   - DEMA
@@ -56,6 +57,7 @@ words:
   - ncipollo
   - nestings
   - netstandard
+  - nullglob
   - openxml
   - SARIF
   - Sarif

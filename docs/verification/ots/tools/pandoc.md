@@ -4,7 +4,8 @@
 
 Pandoc is verified through document output validation using FileAssert. After Pandoc converts
 each Markdown document collection to HTML, FileAssert asserts that the output HTML file exists,
-contains a valid `<title>` element, and includes the expected document content.
+contains a valid `<title>` element, and includes the expected document content. For the build notes, that
+content includes the SBOM section ("Dependency Report" and a shipped component).
 
 FileAssert validates all nine Pandoc HTML outputs across the pipeline, serving two distinct
 purposes. First, all nine assertions act as build guards: if any HTML file is missing, malformed,
