@@ -5,7 +5,8 @@
 WeasyPrint is verified through document output validation using FileAssert. After WeasyPrint
 converts each HTML document to PDF, FileAssert asserts that the PDF file exists, contains at
 least one page, has the expected metadata fields (Title, Author, Subject), and includes the
-expected text content.
+expected text content. For the build notes, that content includes the SBOM section ("Dependency Report" and a
+shipped component).
 
 FileAssert validates all nine WeasyPrint PDF outputs across the pipeline, serving two distinct
 purposes. First, all nine assertions act as build guards: if any PDF file is missing, malformed,
