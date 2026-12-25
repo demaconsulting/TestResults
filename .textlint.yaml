@@ -36,11 +36,12 @@
 version: '0.2'
 language: en
 
-# The files to spell-check
+# Also check hidden paths such as .github/ and .*.yaml
+enableGlobDot: true
+
+# The files lint.ps1 spell-checks
 files:
   - "**/*.{md,yaml,yml,json,cs,cpp,hpp,h,txt}"
-# Check hidden paths such as .github/ and .*.yaml
-enableGlobDot: true
 
 # Project-specific technical terms and tool names
 words:
@@ -55,10 +56,13 @@ words:
   - Gidget
   - lintmark
   - ncipollo
+  - newpage
   - nestings
   - netstandard
   - nullglob
   - openxml
+  - pdfa
+  - printmark
   - SARIF
   - Sarif
   - sarif
@@ -74,6 +78,7 @@ words:
   - thirdparty
   - unidirectionality
   - venv
+  - Visio
   - yamlfix
 
 # Exclude common build artifacts, dependencies, and vendored third-party code

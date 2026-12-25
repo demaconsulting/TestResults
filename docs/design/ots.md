@@ -47,14 +47,14 @@ merged without a design review.
 
 ## General Integration Approach
 
-Most OTS tools (BuildMark, CanvasNet, DocDown, FileAssert, LintMark, Pandoc, ReqStream, ReviewMark,
-SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark, WeasyPrint, and YamlLint) are
+Most OTS tools (BuildMark, CanvasNet, DocDown, FileAssert, LintMark, PrintMark, ReqStream, ReviewMark,
+SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools, TextLint, VersionMark, and YamlLint) are
 installed as `dotnet` tools and invoked from the CI pipeline or the `lint.ps1` and `fix.ps1`
 scripts. xUnit is integrated as a NuGet package dependency of the test project. ApiMark and SbomMark are
 integrated as MSBuild NuGet package dependencies of the library project (SbomMark also runs as a `dotnet` tool).
 
 The pipeline execution model treats a successful CI run as primary integration evidence for most
-pipeline tools. Document-output tools (Pandoc, WeasyPrint, and ApiMark) additionally produce
+pipeline tools. Document-output tools (PrintMark and ApiMark) additionally produce
 artifacts that FileAssert validates to prove correct execution and meaningful output.
 
 ## Qualification Strategy
@@ -64,8 +64,9 @@ unit testing of the OTS source, because their source is external and not under l
 
 - **CI pipeline execution**: successful pipeline runs prove that pipeline-tool items (BuildMark, ReqStream, ReviewMark,
   SarifMark, SonarMark, and VersionMark) are installed, invoked correctly, and produce the expected outputs.
-- **Document output validation**: FileAssert assertions on generated HTML and PDF files qualify document-generation
-  items (Pandoc and WeasyPrint) by confirming correct content, structure, and minimum size requirements.
+- **Document output validation**: FileAssert assertions on generated PDF files qualify the document-generation
+  item (PrintMark, which compiles every document with `--strict`) by confirming correct metadata, content, and minimum
+  page count.
 - **Artifact content validation**: FileAssert assertions on the NuGet package archive qualify ApiMark by confirming
   expected documentation files are present, and SbomMark by confirming that both SBOMs are embedded.
 - **Self-validation**: FileAssert, CanvasNet, DocDown, LintMark, SbomMark, SysML2Tools, TextLint, and YamlLint are
@@ -84,11 +85,11 @@ ReqStream. A successful CI pipeline run with `--enforce` confirms that all refer
 | OTS Item | Role | Integration |
 | --- | --- | --- |
 | BuildMark | Build documentation | Dotnet tool — generates build-notes from GitHub Actions metadata |
-| CanvasNet | Diagram rendering | Dotnet tool — Pandoc filter for document diagrams; draws the hero image |
+| CanvasNet | Picture rendering | Dotnet tool — draws and compares the README hero image at authoring time |
 | DocDown | Document reading | Dotnet tool — extracts PDF and Office documents to Markdown for agents |
-| FileAssert | Document validation | Dotnet tool — validates HTML, PDF, and zip outputs against acceptance criteria |
+| FileAssert | Document validation | Dotnet tool — validates PDF and zip outputs against acceptance criteria |
 | LintMark | Markdown linting | Dotnet tool — lints and auto-fixes Markdown files |
-| Pandoc | HTML generation | Dotnet tool wrapper — converts Markdown to HTML for each document collection |
+| PrintMark | PDF generation | Dotnet tool — compiles each document collection's Markdown to PDF/A-3u |
 | ReqStream | Requirements traceability | Dotnet tool — links requirements to test evidence and enforces coverage |
 | ReviewMark | File review tracking | Dotnet tool — generates review plans and reports from `.reviewmark.yaml` |
 | SarifMark | Code quality reporting | Dotnet tool — converts CodeQL SARIF output to a markdown report |
@@ -98,7 +99,6 @@ ReqStream. A successful CI pipeline run with `--enforce` confirms that all refer
 | SysML2Tools | Architecture model | Dotnet tool — lints the SysML2 model and renders the design views |
 | TextLint | Spell checking | Dotnet tool — spell-checks documentation, configuration, and source files |
 | VersionMark | Version capture | Dotnet tool — captures and publishes tool-version information |
-| WeasyPrint | PDF generation | Dotnet tool wrapper — converts HTML documents to PDF |
 | xUnit | Test framework | NuGet packages — discovers and runs tests; produces TRX result files |
 | ApiMark | API documentation | NuGet package (`ApiMark.MSBuild`) — generates Markdown API docs during build |
 | YamlLint | YAML linting | Dotnet tool — lints and auto-fixes YAML files |

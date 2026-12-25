@@ -14,9 +14,7 @@ artifacts/
 
 # Generated compliance documents (build outputs — never committed)
 **/generated/
-docs/**/*.html
 docs/**/*.pdf
-!docs/template/**
 
 # Test results
 TestResults/

@@ -29,9 +29,9 @@ This document covers the following local software items:
 This document excludes the internal structure of the test project itself, build-pipeline
 implementation details, and generated compliance artifacts under any `generated/` folder.
 
-- **ApiMark**, **BuildMark**, **CanvasNet**, **DocDown**, **FileAssert**, **LintMark**, **Pandoc**,
-  **ReqStream**, **ReviewMark**, **SarifMark**, **SbomMark**, **SonarMark**, **SonarScanner**, **SysML2Tools**,
-  **TextLint**, **VersionMark**, **WeasyPrint**, **xUnit**, and **YamlLint**: OTS tools whose
+- **ApiMark**, **BuildMark**, **CanvasNet**, **DocDown**, **FileAssert**, **LintMark**,
+  **PrintMark**, **ReqStream**, **ReviewMark**, **SarifMark**, **SbomMark**, **SonarMark**, **SonarScanner**,
+  **SysML2Tools**, **TextLint**, **VersionMark**, **xUnit**, and **YamlLint**: OTS tools whose
   verification evidence is in `docs/verification/ots.md` and `docs/verification/ots/tools/`.
 
 ## Companion Artifact Structure

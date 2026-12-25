@@ -14,9 +14,9 @@ used:
 - **CI pipeline execution evidence**: the tool is invoked in the standard CI pipeline; a
   successful run with no errors proves the tool is operational and integrated correctly. This
   applies to BuildMark, ReqStream, ReviewMark, SarifMark, SonarMark, and VersionMark.
-- **Document output validation**: FileAssert asserts that each generated HTML or PDF file
-  exists, is structurally valid, contains the expected metadata and text, and meets minimum size
-  and page-count requirements. This applies to Pandoc and WeasyPrint.
+- **Document output validation**: FileAssert asserts that each generated PDF file
+  exists, carries the expected metadata and text, and meets minimum page-count requirements. This applies to
+  PrintMark, which compiles every document with `--strict`.
 - **Artifact content validation**: FileAssert asserts that the NuGet package archive contains
   the expected documentation files and both embedded SBOMs. This applies to ApiMark and SbomMark.
 - **Self-validation**: the tool runs its built-in test suite (`--validate --results`) or is invoked
@@ -39,7 +39,7 @@ The following evidence categories are used to demonstrate that each OTS item is 
 - **CI pipeline execution success**: a passing pipeline run with no errors or warnings constitutes evidence that the
   tool is installed, correctly configured, and producing the expected outputs. This evidence is captured once per
   release pipeline run and is referenced by test name in the OTS requirements YAML files.
-- **Document output assertions**: FileAssert checks that each generated HTML and PDF document exists, is non-empty,
+- **Document output assertions**: FileAssert checks that each generated PDF document exists, is non-empty,
   contains expected metadata strings, and meets minimum size and page-count thresholds. These assertions are recorded as
   named tests and linked to OTS requirements through ReqStream.
 - **Artifact content assertions**: FileAssert checks that the NuGet package archive produced by ApiMark contains the
@@ -75,7 +75,7 @@ introduce regressions:
 | DocDown | Self-validation | `docdown --validate` results |
 | FileAssert | Self-validation | `FileAssert_VersionDisplay`, `FileAssert_HelpDisplay` |
 | LintMark | Self-validation | `lintmark --validate` results |
-| Pandoc | Document output validation | FileAssert HTML assertions |
+| PrintMark | Document output validation | FileAssert PDF assertions |
 | ReqStream | CI pipeline execution | Pipeline run success with `--enforce` |
 | ReviewMark | CI pipeline execution + self-validation | Pipeline run; ReviewMark assertions |
 | SarifMark | CI pipeline execution | Pipeline run success |
@@ -85,7 +85,6 @@ introduce regressions:
 | SysML2Tools | Self-validation + output validation | `sysml2tools --validate`; FileAssert SVG assertions |
 | TextLint | Self-validation | `textlint --validate` results |
 | VersionMark | CI pipeline execution | Pipeline run success |
-| WeasyPrint | Document output validation | FileAssert PDF assertions |
 | xUnit | Library test exercise | Passing library tests |
 | ApiMark | Artifact content validation | FileAssert NuGet package assertions |
 | YamlLint | Self-validation | `yamllint --validate` results |

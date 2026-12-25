@@ -86,26 +86,20 @@ sections:
         tags:
           - quality
         justification: |
-          Documentation generation outcomes (Pandoc HTML rendering, WeasyPrint PDF rendering,
+          Documentation generation outcomes (PrintMark PDF compilation, the CanvasNet README banner,
           FileAssert package validation, and ApiMark API documentation) are consumed by
           maintainers and NuGet package consumers browsing documentation, not by library callers
           at runtime. This requirement roots those OTS requirements so they are not orphaned.
         children:
-          - TestResults-OTS-Pandoc
-          - TestResults-OTS-Pandoc-Template
-          - TestResults-OTS-Pandoc-Toc
-          - TestResults-OTS-Pandoc-NumberSections
-          - TestResults-OTS-WeasyPrint
+          - TestResults-OTS-PrintMark
           - TestResults-OTS-FileAssert-Operational
           - TestResults-OTS-FileAssert-Validates
           - TestResults-OTS-ApiMark
-          - TestResults-OTS-CanvasNet-PandocFilter
-          - TestResults-OTS-CanvasNet-Render
+          - TestResults-OTS-CanvasNetTool-Render
           - TestResults-OTS-SysML2Tools-Render
         tests:
-          - Pandoc_BuildNotesHtml
-          - Pandoc_DesignHtml
-          - WeasyPrint_BuildNotesPdf
+          - PrintMark_BuildNotesPdf
+          - PrintMark_DesignPdf
           - FileAssert_VersionDisplay
           - FileAssert_File
           - ApiMark_NuGetPackageContainsDocs
