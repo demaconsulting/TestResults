@@ -1,0 +1,44 @@
+---
+# TestResults Software Design Document, built by PrintMark
+printmark: 1
+language: en-US
+theme: [../theme/dema.theme.yaml]
+resource-path: [generated, ../images]
+heading-numbers: {enabled: true, depth: 3}
+pdfa: a3u
+parts:
+  - {id: cover, kind: cover, template: cover}
+  - {id: contents, kind: toc, title: Contents, depth: 3, start: next}
+  - id: design
+    start: next
+    files:
+      - title.txt
+      - introduction.md
+      - test-results-library.md
+      - test-results-library/io.md
+      - test-results-library/io/serializer.md
+      - test-results-library/io/serializer-helpers.md
+      - test-results-library/io/trx-serializer.md
+      - test-results-library/io/junit-serializer.md
+      - test-results-library/test-outcome.md
+      - test-results-library/test-result.md
+      - test-results-library/test-results.md
+      - ots.md
+      - ots/tools/buildmark.md
+      - ots/tools/fileassert.md
+      - ots/tools/printmark.md
+      - ots/tools/reqstream.md
+      - ots/tools/reviewmark.md
+      - ots/tools/sarifmark.md
+      - ots/tools/sonarmark.md
+      - ots/tools/versionmark.md
+      - ots/tools/xunit.md
+      - ots/tools/apimark.md
+      - ots/tools/canvasnet.md
+      - ots/tools/docdown.md
+      - ots/tools/lintmark.md
+      - ots/tools/sonarscanner.md
+      - ots/tools/sbommark.md
+      - ots/tools/sysml2tools.md
+      - ots/tools/textlint.md
+      - ots/tools/yamllint.md
