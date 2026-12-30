@@ -6,7 +6,9 @@ SbomMark (`DemaConsulting.SbomMark.MSBuild` and `DemaConsulting.SbomMark.Tool`) 
 library package its software bill of materials (SBOM): a CycloneDX 1.6 and an SPDX 2.3 document that
 describe the package, the components it contains, and the files it ships. Consumers of the package
 can use them to inventory its dependencies and match them against vulnerability data. Shipped
-third-party packages carry reviewed concluded licenses (`SbomMarkConclude`) in the SBOMs.
+third-party packages carry reviewed concluded licenses (`SbomMarkConclude`) in the SBOMs. Each item names the license
+that the package declared when it was reviewed (`Declared`) and no version, so a routine update needs no edit, and a
+package that stops declaring that license raises `SBM3049`, which forces a new review.
 
 ### Features Used
 
